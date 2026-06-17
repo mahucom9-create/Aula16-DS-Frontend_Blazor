@@ -1,3 +1,4 @@
+using Blazored.LocalStorage;
 using RpgBlazor.Components;
 using RpgBlazor.Services;
 
@@ -9,6 +10,9 @@ builder.Services.AddScoped(sp => new HttpClient
     BaseAddress = new Uri("http://luizfernando.somee.com/RpgApi/")
 });
 builder.Services.AddScoped<UsuarioService>();
+builder.Services.AddScoped<>();
+
+buildPersonagemServiceer.Services.AddBlazoredLocalStorage();
 
 // Add services to the container.
 builder.Services.AddRazorComponents()

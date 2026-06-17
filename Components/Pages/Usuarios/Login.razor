@@ -1,6 +1,8 @@
-@page "/usuario/login"
+@page "/usuarios/login"
 @rendermode InteractiveServer
 @inject RpgBlazor.Services.UsuarioService UsuarioService
+@inject ILocalStorageService LocalStorage
+@using Blazored.LocalStorage
 @using RpgBlazor.Models
 <h3>Login de Usuários</h3>
 <hr />
@@ -48,6 +50,7 @@ else if (!string.IsNullOrEmpty(mensagemErro))
 
             if (!string.IsNullOrEmpty(usuarioRetorno.Token))
                 mensagem = "Login realizado com sucesso";
+                await LocalStorage.SetItemAsync("UsuarioToken", usuarioRetorno.Token);
 
         }
         catch(Exception ex)

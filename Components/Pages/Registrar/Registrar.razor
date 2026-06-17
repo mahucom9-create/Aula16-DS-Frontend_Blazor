@@ -1,9 +1,9 @@
-@page "/usuario/login"
+@page "/usuarios/registrar"
 @rendermode InteractiveServer
 @inject RpgBlazor.Services.UsuarioService UsuarioService
 @inject NavigationManager Navigation
 @using RpgBlazor.Models
-@using System.Linq.Expressions
+
 <h3>Registrar Usuário</h3>
 <hr />
 @if (!string.IsNullOrEmpty(mensagem))
@@ -15,7 +15,25 @@ else if (!string.IsNullOrEmpty(mensagemErro))
     <div class="alert alert-danger">@mensagemErro</div>
 }
 
+<EditForm Model="@usuario" OnValidSubmit="@RegistrarUsuario">
+    <DataAnnotationsValidator/>
+    <ValidationSummary/>
+    <div class="mb-3">
+        <label>Usuário:</label>
+        <InputText @bind-Value="usuario.Username" class="form-control"/>
+    </div>
+    <div class="mb-3">
+        <label>Senha::</label>
+        <InputText @bind-Value="usuario.PasswordString" type="password" class="form-control"/>
+    </div>
+    <button type="submit" class="btn btn-success">
+        Registrar
+    </button>
+    <a href="usuarios/login" class="btn btn-link">
+    Retornar</a>
+    
 
+</EditForm>
 
 @code
 {
@@ -33,7 +51,7 @@ else if (!string.IsNullOrEmpty(mensagemErro))
             {
                 mensagem = "Usuário registrado com sucesso! Redirecionando para login...";
                 await Task.Delay(4000);
-                Navigation.NavigateTo("/usuario/login");
+                Navigation.NavigateTo("/usuarios/login");
             }
             
         }
